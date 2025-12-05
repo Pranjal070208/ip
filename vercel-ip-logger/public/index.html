@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+</head>
+<body>
+    <h2>Welcome to the Site</h2>
+
+    <script>
+        fetch("https://ipapi.co/json/")
+        .then(res => res.json())
+        .then(data => {
+            fetch("/api/log", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(data)
+            });
+        });
+    </script>
+
+</body>
+</html>
